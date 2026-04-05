@@ -11,3 +11,12 @@ function Book(title, author, numOfPages, isRead) {
     this.numOfPages = numOfPages;
     this.isRead = isRead;
 }
+
+function addBookToLibrary(bookToAdd) {
+    for (book of library) {
+        if (bookToAdd.id === book.id) {
+            return;
+        }
+    }
+    library.push(bookToAdd);
+}
