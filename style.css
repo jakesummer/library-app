@@ -52,11 +52,21 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* === Styles === */
+@font-face {
+    font-family: 'Inter';
+    src: url('fonts/Inter.woff2') format('woff2-variations'),
+        url('fonts/Inter.woff') format('woff-variations');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 body {
     height: 100vh;
     width: 100%;
     display: flex;
     flex-direction: column;
+    font-family: "Inter", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 }
 
 .header {
