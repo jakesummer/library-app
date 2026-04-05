@@ -22,6 +22,10 @@ function Book(title, author, numOfPages, isRead) {
     this.isRead = isRead;
 }
 
+Book.prototype.toggleReadStatus = function() {
+    this.isRead = !this.isRead;
+};
+
 function addBookToLibrary(bookToAdd) {
     for (book of library) {
         if (bookToAdd.id === book.id) {
@@ -53,9 +57,10 @@ function displayBooks() {
         bookPageCountLabel.classList.add("book-card-page-count");
         bookPageCountLabel.textContent = book.numOfPages;
         
-        const bookReadLabel = document.createElement("p");
-        bookReadLabel.classList.add("book-card-read");
-        bookReadLabel.textContent = book.isRead ? "Read": "Not Read";
+        const bookReadBtn = document.createElement("button");
+        bookReadBtn.classList.add("book-card-read-status");
+        bookReadBtn.id = book.id;
+        bookReadBtn.textContent = getReadText(book.isRead);
 
         const removeBookBtn = document.createElement("button");
         removeBookBtn.classList.add("remove-book-btn");
@@ -63,11 +68,12 @@ function displayBooks() {
         removeBookBtn.textContent = "X";
 
         removeBookBtn.addEventListener("click", (e) => removeBook(e.target.id));
+        bookReadBtn.addEventListener("click", (e) => displayReadStatus(e.target.id, e.target))
 
         newBookCard.appendChild(bookTitleLabel);
         newBookCard.appendChild(bookAuthorLabel);
         newBookCard.appendChild(bookPageCountLabel);
-        newBookCard.appendChild(bookReadLabel);
+        newBookCard.appendChild(bookReadBtn);
         newBookCard.appendChild(removeBookBtn);
 
         bookCardsContainer.appendChild(newBookCard);
@@ -84,6 +90,16 @@ function removeBook(bookID) {
             return;
         }
     }
+}
+
+function displayReadStatus(bookID, readLabel) {
+    let book = library.find(element => element.id === bookID);
+    book.toggleReadStatus();
+    readLabel.textContent = getReadText(book.isRead);
+}
+
+function getReadText(isRead) {
+    return isRead ? "Read": "Not Read"
 }
 
 // Event Listeners
