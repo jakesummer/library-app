@@ -84,16 +84,12 @@ function removeBook(bookID) {
     const bookCardToDelete = document.getElementById(bookID);
     bookCardToDelete.remove();
 
-    for (let i = 0; i < library.length; i++) {
-        if (library[i].id === bookID) {
-            library.splice(i, 1);
-            return;
-        }
-    }
+    const bookIndex = library.findIndex(element => element.id === bookID);
+    library.splice(bookIndex, 1);
 }
 
 function displayReadStatus(bookID, readLabel) {
-    let book = library.find(element => element.id === bookID);
+    const book = library.find(element => element.id === bookID);
     book.toggleReadStatus();
     readLabel.textContent = getReadText(book.isRead);
 }
