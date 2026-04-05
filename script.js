@@ -63,25 +63,31 @@ function displayBooks() {
         bookPageCountLabel.classList.add("book-card-page-count");
         bookPageCountLabel.textContent = `${book.numOfPages} pages`;
         
-        const bookReadBtn = document.createElement("button");
-        bookReadBtn.classList.add("book-card-read-status");
-        bookReadBtn.id = book.id;
-        bookReadBtn.textContent = getReadText(book.isRead);
+        const bookReadCheckbox = document.createElement("input");
+        bookReadCheckbox.type = "checkbox";
+        bookReadCheckbox.classList.add("book-card-read-checkbox")
+        bookReadCheckbox.id = `${book.id}-checkbox`;
+        bookReadCheckbox.dataset.id = book.id;
+        bookReadCheckbox.checked = book.isRead;
+        const bookReadLabel = document.createElement("label");
+        bookReadLabel.setAttribute("for", `${book.id}-checkbox`);
+        bookReadLabel.textContent = getReadText(book.isRead);
 
         const removeBookBtn = document.createElement("button");
         removeBookBtn.classList.add("remove-book-btn");
-        removeBookBtn.id = book.id;
+        removeBookBtn.dataset.id = book.id;
         removeBookBtn.textContent = "X";
 
-        removeBookBtn.addEventListener("click", (e) => removeBook(e.target.id));
-        bookReadBtn.addEventListener("click", (e) => displayReadStatus(e.target.id, e.target))
+        bookReadCheckbox.addEventListener("change", (e) => displayReadStatus(e.target.dataset.id));
+        removeBookBtn.addEventListener("click", (e) => removeBook(e.target.dataset.id));
 
         topOfCard.appendChild(bookTitleLabel);
         topOfCard.appendChild(bookAuthorLabel);
         topOfCard.appendChild(bookPageCountLabel);
         topOfCard.appendChild(removeBookBtn);
 
-        bottomOfCard.appendChild(bookReadBtn);
+        bottomOfCard.appendChild(bookReadCheckbox);
+        bottomOfCard.appendChild(bookReadLabel);
 
         newBookCard.appendChild(topOfCard);
         newBookCard.appendChild(bottomOfCard);
@@ -98,9 +104,10 @@ function removeBook(bookID) {
     library.splice(bookIndex, 1);
 }
 
-function displayReadStatus(bookID, readLabel) {
+function displayReadStatus(bookID) {
     const book = library.find(element => element.id === bookID);
     book.toggleReadStatus();
+    const readLabel = document.querySelector(`label[for="${bookID}-checkbox"]`);
     readLabel.textContent = getReadText(book.isRead);
 }
 
