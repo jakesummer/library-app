@@ -1,3 +1,6 @@
+// DOM elements
+const bookCardsContainer = document.querySelector(".book-cards-container");
+
 const library = [];
 
 function Book(title, author, numOfPages, isRead) {
@@ -20,3 +23,49 @@ function addBookToLibrary(bookToAdd) {
     }
     library.push(bookToAdd);
 }
+
+function displayBooks() {
+    for (book of library) {
+        // Check if book is already on page, if it is go onto the next book
+        if (document.getElementById(book.id)) continue;
+
+        const newBookCard = document.createElement("div");
+        newBookCard.classList.add("book-card");
+        // Set id of book to its ID so we can easily tell which card represents which book
+        newBookCard.id = book.id;
+
+        const bookTitleLabel = document.createElement("p");
+        bookTitleLabel.classList.add("book-card-title");
+        bookTitleLabel.textContent = book.title; 
+
+        const bookAuthorLabel = document.createElement("p");
+        bookAuthorLabel.classList.add("book-card-author");
+        bookAuthorLabel.textContent = book.author;
+
+        const bookPageCountLabel = document.createElement("p");
+        bookPageCountLabel.classList.add("book-card-page-count");
+        bookPageCountLabel.textContent = book.numOfPages;
+        
+        const bookReadLabel = document.createElement("p");
+        bookReadLabel.classList.add("book-card-read");
+        bookReadLabel.textContent = book.isRead ? "Read": "Not Read";
+
+        newBookCard.appendChild(bookTitleLabel);
+        newBookCard.appendChild(bookAuthorLabel);
+        newBookCard.appendChild(bookPageCountLabel);
+        newBookCard.appendChild(bookReadLabel);
+
+        bookCardsContainer.appendChild(newBookCard);
+    }
+}
+
+
+// Test books
+const book1 = new Book("Book1", "Author1", "100", false);
+addBookToLibrary(book1);
+const book2 = new Book("Book2", "Author2", "55", true);
+addBookToLibrary(book2);
+const book3 = new Book("Book3", "Author3", "250", false);
+addBookToLibrary(book3);
+
+displayBooks();
