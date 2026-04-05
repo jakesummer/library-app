@@ -45,6 +45,12 @@ function displayBooks() {
         // Set id of book to its ID so we can easily tell which card represents which book
         newBookCard.id = book.id;
 
+        const topOfCard = document.createElement("div");
+        topOfCard.classList.add("book-card-top");
+
+        const bottomOfCard = document.createElement("div");
+        bottomOfCard.classList.add("book-card-bottom");
+
         const bookTitleLabel = document.createElement("p");
         bookTitleLabel.classList.add("book-card-title");
         bookTitleLabel.textContent = book.title; 
@@ -55,7 +61,7 @@ function displayBooks() {
 
         const bookPageCountLabel = document.createElement("p");
         bookPageCountLabel.classList.add("book-card-page-count");
-        bookPageCountLabel.textContent = book.numOfPages;
+        bookPageCountLabel.textContent = `${book.numOfPages} pages`;
         
         const bookReadBtn = document.createElement("button");
         bookReadBtn.classList.add("book-card-read-status");
@@ -70,11 +76,15 @@ function displayBooks() {
         removeBookBtn.addEventListener("click", (e) => removeBook(e.target.id));
         bookReadBtn.addEventListener("click", (e) => displayReadStatus(e.target.id, e.target))
 
-        newBookCard.appendChild(bookTitleLabel);
-        newBookCard.appendChild(bookAuthorLabel);
-        newBookCard.appendChild(bookPageCountLabel);
-        newBookCard.appendChild(bookReadBtn);
-        newBookCard.appendChild(removeBookBtn);
+        topOfCard.appendChild(bookTitleLabel);
+        topOfCard.appendChild(bookAuthorLabel);
+        topOfCard.appendChild(bookPageCountLabel);
+        topOfCard.appendChild(removeBookBtn);
+
+        bottomOfCard.appendChild(bookReadBtn);
+
+        newBookCard.appendChild(topOfCard);
+        newBookCard.appendChild(bottomOfCard);
 
         bookCardsContainer.appendChild(newBookCard);
     }
