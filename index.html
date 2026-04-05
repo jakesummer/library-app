@@ -8,8 +8,23 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <div class="book-cards-container">
+    <button id="new-book-btn">Add New Book</button>
+    
+    <div id="book-cards-container">
         
     </div>
+
+    <dialog id="new-book-modal">
+        <form id="new-book-form">
+            <input type="text" id="title-input" placeholder="Title" required>
+            <input type="text" id="author-input" placeholder="Author" required>
+            <input type="number" id="pages-input" placeholder="Pages" required>
+
+            <input type="checkbox" id="book-read-input">
+            <label for="book-read-input">Read?</label>
+
+            <button type="submit" id="submit-btn">Submit</button>
+        </form>
+    </dialog>
 </body>
 </html>

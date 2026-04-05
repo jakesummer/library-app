@@ -1,5 +1,12 @@
 // DOM elements
-const bookCardsContainer = document.querySelector(".book-cards-container");
+const bookCardsContainer = document.getElementById("book-cards-container");
+const newBookBtn = document.getElementById("new-book-btn");
+const newBookModal = document.getElementById("new-book-modal");
+const newBookForm = document.getElementById("new-book-form")
+const titleInput = document.getElementById("title-input");
+const authorInput = document.getElementById("author-input");
+const pagesInput = document.getElementById("pages-input");
+const isReadInput = document.getElementById("book-read-input");
 
 const library = [];
 
@@ -58,6 +65,20 @@ function displayBooks() {
         bookCardsContainer.appendChild(newBookCard);
     }
 }
+
+// Event Listeners
+newBookBtn.addEventListener("click", () => {
+    newBookModal.showModal();
+});
+
+newBookForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const newBook = new Book(titleInput.value, authorInput.value, pagesInput.value, isReadInput.checked)
+    addBookToLibrary(newBook);
+    displayBooks();
+    newBookModal.close();
+    newBookForm.reset();
+})
 
 
 // Test books
