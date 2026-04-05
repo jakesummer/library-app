@@ -57,12 +57,32 @@ function displayBooks() {
         bookReadLabel.classList.add("book-card-read");
         bookReadLabel.textContent = book.isRead ? "Read": "Not Read";
 
+        const removeBookBtn = document.createElement("button");
+        removeBookBtn.classList.add("remove-book-btn");
+        removeBookBtn.id = book.id;
+        removeBookBtn.textContent = "X";
+
+        removeBookBtn.addEventListener("click", (e) => removeBook(e.target.id));
+
         newBookCard.appendChild(bookTitleLabel);
         newBookCard.appendChild(bookAuthorLabel);
         newBookCard.appendChild(bookPageCountLabel);
         newBookCard.appendChild(bookReadLabel);
+        newBookCard.appendChild(removeBookBtn);
 
         bookCardsContainer.appendChild(newBookCard);
+    }
+}
+
+function removeBook(bookID) {
+    const bookCardToDelete = document.getElementById(bookID);
+    bookCardToDelete.remove();
+
+    for (let i = 0; i < library.length; i++) {
+        if (library[i].id === bookID) {
+            library.splice(i, 1);
+            return;
+        }
     }
 }
 
