@@ -51,7 +51,7 @@ function displayBooks() {
         const bottomOfCard = document.createElement("div");
         bottomOfCard.classList.add("book-card-bottom");
 
-        const bookTitleLabel = document.createElement("p");
+        const bookTitleLabel = document.createElement("h2");
         bookTitleLabel.classList.add("book-card-title");
         bookTitleLabel.textContent = book.title; 
 
