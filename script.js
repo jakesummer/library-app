@@ -113,7 +113,7 @@ function displayReadStatus(bookID) {
 }
 
 function getReadText(isRead) {
-    return isRead ? "Read": "Not Read"
+    return isRead ? "Read": "Mark as Read"
 }
 
 // Event Listeners
