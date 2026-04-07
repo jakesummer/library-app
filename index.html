@@ -18,14 +18,19 @@
 
     <dialog id="new-book-modal">
         <form id="new-book-form">
-            <input type="text" id="title-input" placeholder="Title" required>
-            <input type="text" id="author-input" placeholder="Author" required>
-            <input type="number" id="pages-input" placeholder="Pages" required>
-
-            <input type="checkbox" id="book-read-input">
-            <label for="book-read-input">Read?</label>
-
-            <button type="submit" id="submit-btn">Submit</button>
+            <fieldset>
+                <legend>Add New Book</legend>
+                <div class="form-content">
+                    <input type="text" id="title-input" placeholder="Title" required>
+                    <input type="text" id="author-input" placeholder="Author" required>
+                    <input type="number" id="pages-input" placeholder="Pages" required>
+                    <label for="book-read-input">
+                        <input type="checkbox" id="book-read-input" class="book-card-read-checkbox">
+                        <p class="book-card-read-label" id="book-read-label">Mark as Read</p>
+                    </label>
+                    <button type="submit" id="submit-btn">Save Book</button>
+                </div>
+            </fieldset>
         </form>
     </dialog>
 </body>

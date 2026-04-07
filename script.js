@@ -7,6 +7,7 @@ const titleInput = document.getElementById("title-input");
 const authorInput = document.getElementById("author-input");
 const pagesInput = document.getElementById("pages-input");
 const isReadInput = document.getElementById("book-read-input");
+const isReadLabel = document.getElementById("book-read-label");
 
 const library = [];
 
@@ -77,7 +78,7 @@ function displayBooks() {
         const removeBookBtn = document.createElement("button");
         removeBookBtn.classList.add("remove-book-btn");
         removeBookBtn.dataset.id = book.id;
-        removeBookBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>trash-can-outline</title><path d="M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z" /></svg>';
+        removeBookBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>Remove Book</title><path d="M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z" /></svg>';
         for (child of removeBookBtn.children) child.dataset.id = book.id;
 
         bookReadCheckbox.addEventListener("change", (e) => displayReadStatus(e.target.dataset.id));
@@ -129,8 +130,11 @@ newBookForm.addEventListener("submit", (e) => {
     displayBooks();
     newBookModal.close();
     newBookForm.reset();
-})
+});
 
+isReadInput.addEventListener("change", () => {
+    isReadLabel.textContent = getReadText(isReadInput.checked);
+});
 
 // Test books
 const book1 = new Book("Book1", "Author1", "100", false);
