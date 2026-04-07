@@ -148,12 +148,12 @@ cancelNewBookBtn.addEventListener("click", closeNewBookModal);
 
 newBookModal.addEventListener("close", closeNewBookModal);
 
-// Test books
-const book1 = new Book("Book1", "Author1", "100", false);
+// Default books
+const book1 = new Book("Project Hail Mary", "Andy Weir", "496", false);
 addBookToLibrary(book1);
-const book2 = new Book("Book2", "Author2", "55", true);
+const book2 = new Book("Dune Messiah", "Frank Herbert", "336", true);
 addBookToLibrary(book2);
-const book3 = new Book("Book3", "Author3", "250", false);
+const book3 = new Book("The Ballad of Songbirds and Snakes", "Suzanne Collins", "528", false);
 addBookToLibrary(book3);
 
 displayBooks();
