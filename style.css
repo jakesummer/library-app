@@ -78,12 +78,15 @@ h1, h2, h3, h4, h5, h6 {
 body {
     height: 100vh;
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 3.5rem;
     font-family: "Inter", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
     background: var(--neutral-color);
     padding: 2rem;
+}
+
+#content {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
 }
 
 .header {
@@ -305,6 +308,7 @@ dialog {
     background-color: var(--neutral-color-light);
     border: none;
     padding: 2rem 3rem;
+    border-radius: 1.5rem;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 
         0 0 1px rgba(218, 226, 253, 0.1);
 }

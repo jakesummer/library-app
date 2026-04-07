@@ -1,4 +1,5 @@
 // DOM elements
+const mainContent = document.getElementById("content");
 const bookCardsContainer = document.getElementById("book-cards-container");
 const newBookBtn = document.getElementById("new-book-btn");
 const newBookModal = document.getElementById("new-book-modal");
@@ -122,11 +123,13 @@ function getReadText(isRead) {
 function closeNewBookModal() {
     newBookModal.close();
     newBookForm.reset();
+    mainContent.style.display = "flex";
 }
 
 // Event Listeners
 newBookBtn.addEventListener("click", () => {
     newBookModal.showModal();
+    mainContent.style.display = "none";
 });
 
 newBookForm.addEventListener("submit", (e) => {
@@ -141,9 +144,9 @@ isReadInput.addEventListener("change", () => {
     isReadLabel.textContent = getReadText(isReadInput.checked);
 });
 
-cancelNewBookBtn.addEventListener("click", () => {
-    closeNewBookModal();
-})
+cancelNewBookBtn.addEventListener("click", closeNewBookModal);
+
+newBookModal.addEventListener("close", closeNewBookModal);
 
 // Test books
 const book1 = new Book("Book1", "Author1", "100", false);
