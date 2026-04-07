@@ -8,6 +8,7 @@ const authorInput = document.getElementById("author-input");
 const pagesInput = document.getElementById("pages-input");
 const isReadInput = document.getElementById("book-read-input");
 const isReadLabel = document.getElementById("book-read-label");
+const cancelNewBookBtn = document.getElementById("cancel-btn");
 
 const library = [];
 
@@ -118,6 +119,11 @@ function getReadText(isRead) {
     return isRead ? "Read": "Mark as Read"
 }
 
+function closeNewBookModal() {
+    newBookModal.close();
+    newBookForm.reset();
+}
+
 // Event Listeners
 newBookBtn.addEventListener("click", () => {
     newBookModal.showModal();
@@ -128,13 +134,16 @@ newBookForm.addEventListener("submit", (e) => {
     const newBook = new Book(titleInput.value, authorInput.value, pagesInput.value, isReadInput.checked)
     addBookToLibrary(newBook);
     displayBooks();
-    newBookModal.close();
-    newBookForm.reset();
+    closeNewBookModal();
 });
 
 isReadInput.addEventListener("change", () => {
     isReadLabel.textContent = getReadText(isReadInput.checked);
 });
+
+cancelNewBookBtn.addEventListener("click", () => {
+    closeNewBookModal();
+})
 
 // Test books
 const book1 = new Book("Book1", "Author1", "100", false);

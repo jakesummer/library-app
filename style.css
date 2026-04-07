@@ -317,14 +317,14 @@ fieldset {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(4, 1fr);
-    gap: 2rem;
+    gap: 2.5rem;
 }
 
 legend {
     color: var(--heading-font-color);
     font-weight: 700;
     font-size: 3rem;
-    margin-bottom: 3rem;
+    margin-bottom: 4rem;
     position: relative;
 }
 
@@ -349,8 +349,24 @@ label:has(#book-read-input) {
 }
 
 #submit-btn {
-    grid-column: 1 / 3;
+    grid-column: 2 / 3;
     font-size: 1.5rem;
+    grid-row: 4 / 5;
+}
+
+#cancel-btn {
+    grid-row: 4 / 5;
+    background: none;
+    border: none;
+    color: var(--body-font-color);
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+#cancel-btn:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3rem;
 }
 
 form input:not(.book-card-read-checkbox) {
