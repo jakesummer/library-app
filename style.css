@@ -63,13 +63,13 @@ h1, h2, h3, h4, h5, h6 {
 
 :root {
     --primary-color: #8083ff;
-    --primary-color-light: #c0c1ff;
+    --primary-color-light: #adaff8;
     --primary-color-dark: #1000a9;
     --neutral-color: #0F172A;
     --neutral-color-light: #131b2e;
     --neutral-color-hover: #171f32;
     --neutral-color-lighter: #222a3d;
-    --heading-font-color: #dddcdc;
+    --heading-font-color: #d9dafd;
     --body-font-color: #c1bfd0;
     --body-sub-font-color: #8b99ac;
 }
@@ -226,6 +226,7 @@ h1,
 
 .book-card-read-checkbox:checked {
     background-color: var(--primary-color-light);
+    border-color: var(--primary-color-light);
 }
 
 
