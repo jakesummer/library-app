@@ -66,7 +66,8 @@ h1, h2, h3, h4, h5, h6 {
     --primary-color-light: #c0c1ff;
     --primary-color-dark: #1000a9;
     --neutral-color: #0F172A;
-    --neutral-color-light: #171f33;
+    --neutral-color-light: #131b2e;
+    --neutral-color-hover: #171f32;
     --neutral-color-lighter: #222a3d;
     --heading-font-color: #dddcdc;
     --body-font-color: #c1bfd0;
@@ -106,6 +107,14 @@ body {
     gap: 2rem;
     padding: 1.5rem;
     position: relative;
+}
+
+.book-card:hover {
+    background-color: var(--neutral-color-hover);
+}
+
+.book-card:hover .book-card-title {
+    color: var(--primary-color-light);
 }
 
 .book-card-top {
@@ -182,6 +191,12 @@ h1,
     box-shadow: 0px 0px 33px 0px rgb(from var(--primary-color) r g b / 85%);
 }
 
+#new-book-btn:hover {
+    -webkit-box-shadow:0px 0px 33px 4px rgb(from var(--primary-color) r g b / 50%);
+    -moz-box-shadow: 0px 0px 33px 4px rgb(from var(--primary-color) r g b / 85%);
+    box-shadow: 0px 0px 33px 4px rgb(from var(--primary-color) r g b / 85%);
+}
+
 .book-card-read-label {
     color: var(--body-font-color);
     font-weight: 800;
@@ -222,9 +237,21 @@ h1,
     background: none;
     border: none;
     fill: var(--body-font-color);
-    width: 2em;
-    height: 2em;
+    width: 2.2em;
+    height: 2.2em;
+    position: relative;
+    top: -4px;
     justify-self: end;
+    padding: 0.2rem;
+    border-radius: 6px;
+}
+
+.remove-book-btn:hover {
+    background-color: #fa5a5a32;
+}
+
+.remove-book-btn:hover svg {
+    fill: #ff8d8d;
 }
 
 .book-card-page-count,
@@ -253,4 +280,9 @@ h1::after {
     position: absolute;
     top: 73%;
     background-color: var(--neutral-color-lighter);
+}
+
+button,
+.book-card-read-checkbox {
+    cursor: pointer;
 }
