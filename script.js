@@ -11,35 +11,44 @@ const isReadInput = document.getElementById("book-read-input");
 const isReadLabel = document.getElementById("book-read-label");
 const cancelNewBookBtn = document.getElementById("cancel-btn");
 
-const library = [];
+class Book {
+    id;
+    title;
+    author;
+    numOfPages;
+    isRead;
 
-function Book(title, author, numOfPages, isRead) {
-    if (!new.target) {
-        throw Error("You must use the 'new' operator to call the constructor");
+    constructor(title, author, numOfPages, isRead) {
+        this.id = crypto.randomUUID();
+        this.title = title;
+        this.author = author;
+        this.numOfPages = numOfPages;
+        this.isRead = isRead;
     }
-    
-    this.id = crypto.randomUUID();
-    this.title = title;
-    this.author = author;
-    this.numOfPages = numOfPages;
-    this.isRead = isRead;
-}
 
-Book.prototype.toggleReadStatus = function() {
-    this.isRead = !this.isRead;
-};
+    toggleReadStatus() {
+        this.isRead = !this.isRead;
+    }
 
-function addBookToLibrary(bookToAdd) {
-    for (book of library) {
-        if (bookToAdd.id === book.id) {
-            return;
+    static library = [];
+
+    static addBookToLibrary(bookToAdd) {
+        for (const book of this.library) {
+            if (bookToAdd.id === book.id) {
+                return;
+            }
         }
+        Book.library.push(bookToAdd);
     }
-    library.push(bookToAdd);
+
+    static removeBookFromLibrary(bookID) {
+        const bookIndex = Book.library.findIndex(element => element.id === bookID);
+        if (bookIndex > -1) Book.library.splice(bookIndex, 1);
+    }
 }
 
 function displayBooks() {
-    for (book of library) {
+    for (const book of Book.library) {
         // Check if book is already on page, if it is go onto the next book
         if (document.getElementById(book.id)) continue;
 
@@ -105,12 +114,11 @@ function removeBook(bookID) {
     const bookCardToDelete = document.getElementById(bookID);
     bookCardToDelete.remove();
 
-    const bookIndex = library.findIndex(element => element.id === bookID);
-    library.splice(bookIndex, 1);
+    Book.removeBookFromLibrary(bookID);
 }
 
 function displayReadStatus(bookID) {
-    const book = library.find(element => element.id === bookID);
+    const book = Book.library.find(element => element.id === bookID);
     book.toggleReadStatus();
     const readLabel = document.querySelector(`label[for="${bookID}-checkbox"]`);
     readLabel.textContent = getReadText(book.isRead);
@@ -135,7 +143,7 @@ newBookBtn.addEventListener("click", () => {
 newBookForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const newBook = new Book(titleInput.value, authorInput.value, pagesInput.value, isReadInput.checked)
-    addBookToLibrary(newBook);
+    Book.addBookToLibrary(newBook);
     displayBooks();
     closeNewBookModal();
 });
@@ -150,10 +158,10 @@ newBookModal.addEventListener("close", closeNewBookModal);
 
 // Default books
 const book1 = new Book("Project Hail Mary", "Andy Weir", "496", false);
-addBookToLibrary(book1);
+Book.addBookToLibrary(book1);
 const book2 = new Book("Dune Messiah", "Frank Herbert", "336", true);
-addBookToLibrary(book2);
+Book.addBookToLibrary(book2);
 const book3 = new Book("The Ballad of Songbirds and Snakes", "Suzanne Collins", "528", false);
-addBookToLibrary(book3);
+Book.addBookToLibrary(book3);
 
 displayBooks();
