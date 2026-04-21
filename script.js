@@ -11,6 +11,8 @@ const isReadInput = document.getElementById("book-read-input");
 const isReadLabel = document.getElementById("book-read-label");
 const cancelNewBookBtn = document.getElementById("cancel-btn");
 
+const inputs = [titleInput, authorInput, pagesInput];
+
 class Book {
     id;
     title;
@@ -155,6 +157,18 @@ isReadInput.addEventListener("change", () => {
 cancelNewBookBtn.addEventListener("click", closeNewBookModal);
 
 newBookModal.addEventListener("close", closeNewBookModal);
+
+inputs.forEach(input => {
+    input.addEventListener("input", () => input.setCustomValidity(""));
+
+    input.addEventListener("invalid", () => {
+        if (input.validity.valueMissing) {
+            let [ fieldName ] = input.id.split("-")
+            fieldName = fieldName[0].toUpperCase() + fieldName.slice(1);
+            input.setCustomValidity(`${fieldName} must be filled!`);
+        } 
+    });
+});
 
 // Default books
 const book1 = new Book("Project Hail Mary", "Andy Weir", "496", false);
